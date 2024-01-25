@@ -3,8 +3,10 @@ Analysis of scRNA sequencing data obtained using the Parse Biosciences index kit
 
 
 ---
-## Data transfer: Size: 55G
-
+## Data transfer: 10X data - 55G
+* Data download code for 10X data
+* Note this required a temporary password, and was transferred to the AWS s3 bucket (multiomics-raw) on the 25/01/2024
+* This was performed at the KCL facility
 ```
 sudo mkdir /efs/multiomics
 sudo chmod 777 -R /efs/multiomics/
