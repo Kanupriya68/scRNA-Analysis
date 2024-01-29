@@ -16,4 +16,12 @@ cd /efs/multiomics
 sftp -o port=51515 brc01481@sheba-ext.genetics.kcl.ac.uk
 
 sudo aws s3 cp --recursive /efs/multiomics/S935 s3://multiomics-raw
+--
+## Data transfer: Parse data
 
+##
+
+---
+## Notes:
+* This is performed on the multi-omics project to assess the performance of the Parse biosciences indexing kit
+* There is a DAP, but is not yet signed off
