@@ -36,7 +36,7 @@ sftp -o port=51515 brc01487@sheba-ext.genetics.kcl.ac.uk
 
 get -r *
 
-# sudo aws s3 cp --recursive /efs/multiomics/S941 s3://multiomics-raw ## Not yet done
+sudo aws s3 cp --recursive /efs/multiomics/parse_failed_run/S941 s3://multiomics-raw 
 
 ```
 
