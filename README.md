@@ -24,6 +24,7 @@ sudo aws s3 cp --recursive /efs/multiomics/S935 s3://multiomics-raw
 * Initial Parse data was run in the King's genomics facility, however they stated that Q30 scores were low (base-calling confidence level) due to a suspected over-clustering during sequencing
 * This data is being re-run with Novogene (as of 30/01/2024), using a different flow-cell technology that will likely not cause over-clustering due to a well-based technology flow cell
 * Low quality run is being run again by KCL on another chip. Data from the previous run is still going to be transferred.
+* Second sequencing run (130G, gained data on 08/02/2024), passed QC from the sequencing facility
 
 ## Parse data, failed run 1: Size 116G
 ```
@@ -39,6 +40,22 @@ get -r *
 sudo aws s3 cp --recursive /efs/multiomics/parse_failed_run/S941 s3://multiomics-raw 
 
 ```
+
+## Parse data, successful run 1: Size 130G
+```
+sudo mkdir /efs/multiomics/parse_run_1
+sudo chmod 777 -R /efs/multiomics/parse_run_1
+
+cd /efs/multiomics/parse_run_1
+
+sftp -o port=51515 brc01491@sheba-ext.genetics.kcl.ac.uk
+
+get -r *
+
+sudo aws s3 cp --recursive /efs/multiomics/parse_run_1 s3://multiomics-raw 
+
+```
+
 
 
 ##
