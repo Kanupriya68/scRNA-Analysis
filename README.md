@@ -3,7 +3,7 @@ Analysis of scRNA sequencing data obtained using the Parse Biosciences index kit
 
 
 ---
-## Data transfer: 10X data - 55G
+## Data transfer: 10X data - 55G (25/01/2024)
 * Data download code for 10X data
 * Note this required a temporary password, and was transferred to the AWS s3 bucket (multiomics-raw) on the 25/01/2024
 * This was performed at the KCL facility
@@ -25,6 +25,7 @@ sudo aws s3 cp --recursive /efs/multiomics/S935 s3://multiomics-raw
 * This data is being re-run with Novogene (as of 30/01/2024), using a different flow-cell technology that will likely not cause over-clustering due to a well-based technology flow cell
 * Low quality run is being run again by KCL on another chip. Data from the previous run is still going to be transferred.
 * Second sequencing run (130G, gained data on 08/02/2024), passed QC from the sequencing facility
+* Run 2 data was recieved on 21/02/2024
 
 ## Parse data, failed run 1: Size 116G (02/02/2024)
 ```
