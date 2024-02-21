@@ -26,7 +26,7 @@ sudo aws s3 cp --recursive /efs/multiomics/S935 s3://multiomics-raw
 * Low quality run is being run again by KCL on another chip. Data from the previous run is still going to be transferred.
 * Second sequencing run (130G, gained data on 08/02/2024), passed QC from the sequencing facility
 
-## Parse data, failed run 1: Size 116G
+## Parse data, failed run 1: Size 116G (02/02/2024)
 ```
 sudo mkdir /efs/multiomics/parse_failed_run
 sudo chmod 777 -R /efs/multiomics/parse_failed_run
@@ -41,7 +41,7 @@ sudo aws s3 cp --recursive /efs/multiomics/parse_failed_run/S941 s3://multiomics
 
 ```
 
-## Parse data, successful run 1: Size 130G
+## Parse data, successful run 1: Size 130G (08/02/2024)
 ```
 sudo mkdir /efs/multiomics/parse_run_1
 sudo chmod 777 -R /efs/multiomics/parse_run_1
@@ -56,7 +56,7 @@ sudo aws s3 cp --recursive /efs/multiomics/parse_run_1 s3://multiomics-raw
 
 ```
 
-
+## Parse data, successful run 2: (21/02/2024)
 
 ##
 
