@@ -56,9 +56,19 @@ sudo aws s3 cp --recursive /efs/multiomics/parse_run_1 s3://multiomics-raw
 
 ```
 
-## Parse data, successful run 2: (21/02/2024)
+## Parse data, successful run 2: Size: 135G (21/02/2024)
+```
+sudo mkdir /efs/multiomics/parse_run_2
+sudo chmod 777 -R /efs/multiomics/parse_run_2
 
-##
+cd /efs/multiomics/parse_run_2
+
+sftp -o port=51515 brc01495@sheba-ext.genetics.kcl.ac.uk
+
+get -r *
+
+sudo aws s3 cp --recursive /efs/multiomics/parse_run_2 s3://multiomics-raw 
+
 
 ---
 ## Notes:
