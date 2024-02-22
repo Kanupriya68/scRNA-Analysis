@@ -1,4 +1,7 @@
 ## This is where the pipeline for processing the sequences obtained using the parse biosciences kit will go
+* There were 2 sequencing runs, the first run inlcuded sublibrary 1-4, the second included 5-8
+* Note each sublibrary must run separately
+* Each sublibrary fastq (e.g. for S1_..) consists of ALL samples multiplexed in that given sublibrary
 
 ```
 # Testing the output for sublibrary 1
