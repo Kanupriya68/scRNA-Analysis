@@ -75,3 +75,4 @@ sudo aws s3 cp --recursive /efs/multiomics/parse_run_2 s3://multiomics-raw/scRNA
 ## Notes:
 * This is performed on the multi-omics project to assess the performance of the Parse biosciences indexing kit
 * There is a DAP, but is not yet signed off
+* Parse data was additionally run using NovoGene as a supplier
