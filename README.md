@@ -70,6 +70,26 @@ get -r *
 
 sudo aws s3 cp --recursive /efs/multiomics/parse_run_2 s3://multiomics-raw/scRNA_pilot_evaluation/parse_passed
 
+```
+## Parse data, Novogene supplier: Size: 300G (28/02/2024)
+```
+sudo mkdir /efs/multiomics/parse_novogene
+sudo mkdir /efs/multiomics/parse_novogene/raw
+sudo chmod 777 -R /efs/multiomics/parse_novogene
+
+cd /efs/multiomics/parse_novogene/raw
+
+wget https://objectstorage.uk-london-1.oraclecloud.com/p/bgGHyK0LqvSH2_N0uKz_A-jutKBpz87W1THPxoFw4dpqDNwjgweNtZEFwgR_-yTI/n/cnyr09qj8zbo/b/england-data/o/out/CP2024020700011/X204SC24021331-Z01-F001/MD5.txt
+
+wget https://objectstorage.uk-london-1.oraclecloud.com/p/bgGHyK0LqvSH2_N0uKz_A-jutKBpz87W1THPxoFw4dpqDNwjgweNtZEFwgR_-yTI/n/cnyr09qj8zbo/b/england-data/o/out/CP2024020700011/X204SC24021331-Z01-F001/Readme.html
+
+wget https://objectstorage.uk-london-1.oraclecloud.com/p/bgGHyK0LqvSH2_N0uKz_A-jutKBpz87W1THPxoFw4dpqDNwjgweNtZEFwgR_-yTI/n/cnyr09qj8zbo/b/england-data/o/out/CP2024020700011/X204SC24021331-Z01-F001/X204SC24021331-Z01-F001_01.tar
+
+wget https://objectstorage.uk-london-1.oraclecloud.com/p/bgGHyK0LqvSH2_N0uKz_A-jutKBpz87W1THPxoFw4dpqDNwjgweNtZEFwgR_-yTI/n/cnyr09qj8zbo/b/england-data/o/out/CP2024020700011/X204SC24021331-Z01-F001/X204SC24021331-Z01-F001_02.tar
+
+wget https://objectstorage.uk-london-1.oraclecloud.com/p/bgGHyK0LqvSH2_N0uKz_A-jutKBpz87W1THPxoFw4dpqDNwjgweNtZEFwgR_-yTI/n/cnyr09qj8zbo/b/england-data/o/out/CP2024020700011/X204SC24021331-Z01-F001/checkSize.xls
+
+```
 
 ---
 ## Notes:
