@@ -76,7 +76,24 @@ sudo cp ../parse_run_2/S943/processed/E1*_R* ./test_run_5/s5_raw
 cat s5_raw/E1_S1_L001_R1_001.fastq.gz s5_raw/E1_S1_L002_R1_001.fastq.gz > s5_cat/S5_R1_cat.fastq.gz
 cat s5_raw/E1_S1_L001_R2_001.fastq.gz s5_raw/E1_S1_L002_R2_001.fastq.gz > s5_cat/S5_R2_cat.fastq.gz
 
-nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode all --chemistry v2 --genome_dir /efs/share/referenceData/parse/processed/hg38/ --fq1 /efs/multiomics/parse_pipeline/test_run_5/s5_cat/S5_R1_cat.fastq.gz --fq2 /efs/multiomics/parse_pipeline/test_run_5/s5_cat/S5_R2_cat.fastq.gz --output_dir /efs/multiomics/parse_pipeline/test_run_5/output_s5/ --sample 1b A1-A5 --sample 2b A6-A10 --sample 3b A11-B3 --sample 3c B4-B8 --sample 3d B9-B12 --sample 4b C1-C4 --sample 4c C5-C8 --sample 4d C9-C12 --sample 5b D1-D4 --sample 5c D5-D8 --sample 5d D9-D12 >> s5_test_split_samples.log & ```
+nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode all --chemistry v2 --genome_dir /efs/share/referenceData/parse/processed/hg38/ --fq1 /efs/multiomics/parse_pipeline/test_run_5/s5_cat/S5_R1_cat.fastq.gz --fq2 /efs/multiomics/parse_pipeline/test_run_5/s5_cat/S5_R2_cat.fastq.gz --output_dir /efs/multiomics/parse_pipeline/test_run_5/output_s5/ --sample 1b A1-A5 --sample 2b A6-A10 --sample 3b A11-B3 --sample 3c B4-B8 --sample 3d B9-B12 --sample 4b C1-C4 --sample 4c C5-C8 --sample 4d C9-C12 --sample 5b D1-D4 --sample 5c D5-D8 --sample 5d D9-D12 >> s5_test_split_samples.log &
+
+```
+
+```
+# Sublibrary 6
+cd /efs/multiomics/parse_pipeline/
+sudo mkdir test_run_6
+sudo mkdir test_run_6/s6_raw
+sudo mkdir test_run_6/s6_cat
+sudo chmod 777 -R test_run_6
+
+sudo cp ../parse_run_2/S943/processed/F1*_R* ./test_run_6/s6_raw
+cat s6_raw/F1_S2_L001_R1_001.fastq.gz s6_raw/F1_S2_L002_R1_001.fastq.gz > s6_cat/S6_R1_cat.fastq.gz
+cat s6_raw/F1_S2_L001_R2_001.fastq.gz s6_raw/F1_S2_L002_R2_001.fastq.gz > s6_cat/S6_R2_cat.fastq.gz
+
+nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode all --chemistry v2 --genome_dir /efs/share/referenceData/parse/processed/hg38/ --fq1 /efs/multiomics/parse_pipeline/test_run_6/s6_cat/S6_R1_cat.fastq.gz --fq2 /efs/multiomics/parse_pipeline/test_run_6/s6_cat/S6_R2_cat.fastq.gz --output_dir /efs/multiomics/parse_pipeline/test_run_6/output_s6/ --sample 1b A1-A5 --sample 2b A6-A10 --sample 3b A11-B3 --sample 3c B4-B8 --sample 3d B9-B12 --sample 4b C1-C4 --sample 4c C5-C8 --sample 4d C9-C12 --sample 5b D1-D4 --sample 5c D5-D8 --sample 5d D9-D12 >> s6_test_split_samples.log &
+```
 
 
 
