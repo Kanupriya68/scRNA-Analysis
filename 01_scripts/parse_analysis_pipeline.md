@@ -136,7 +136,7 @@ nohup split-pipe --mode comb --sublibraries test_run_1/output_s1 test_run_2/outp
 ### Transferring to S3
 ```
 
-sudo aws s3 sync /efs/multiomics/parse_pipeline https://multiomics-raw.s3.eu-west-2.amazonaws.com/scRNA_pilot_evaluation/parse_passed/split-pipe-outputs/
+sudo aws s3 sync /efs/multiomics/parse_pipeline s3://multiomics-raw/scRNA_pilot_evaluation/parse_passed/split-pipe-outputs/
 ```
 
 
