@@ -133,7 +133,11 @@ nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode a
 nohup split-pipe --mode comb --sublibraries test_run_1/output_s1 test_run_2/output_s2 test_run_3/output_s3 test_run_4/output_s4 test_run_5/output_s5 test_run_6/output_s6 test_run_7/output_s7 test_run_8/output_s8 --output_dir /efs/multiomics/parse_pipeline/combined >> combined_log.log &
 
 ```
+### Transferring to S3
+```
 
+sudo aws s3 sync /efs/multiomics/parse_pipeline https://multiomics-raw.s3.eu-west-2.amazonaws.com/scRNA_pilot_evaluation/parse_passed/split-pipe-outputs/
+```
 
 
 
