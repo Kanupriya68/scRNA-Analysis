@@ -11,10 +11,10 @@ library(dplyr)
 library(stringr)
 library(patchwork)
 
-setwd(file.path("/efs", "multiomics", "git", "multiomics_scRNA_parse_evaluation", "00_data"))
+setwd(file.path("/efs", "multiomics", "git", "multiomics_scRNA_parse_evaluation"))
 
 #### Load parse data from directory ####
-
+data_directory <- file.path("00_data", "parse")
 parse_output_dir <- file.path("/efs", "multiomics", "parse_pipeline", "combined", "all-sample", "DGE_filtered")
 
 # Generate Seurat object #
@@ -36,7 +36,7 @@ merged_seurat[["percent.ribo"]] <-
 
 #### Add relevant metadata ####
 
-merged_seurat_file_path <- file.path("00_data", "parse", "seurat_processing", "merged_object.rds")
+merged_seurat_file_path <- file.path(data_directory, "seurat_processing", "merged_object.rds")
 
 if(!file.exists(merged_seurat_file_path)){
   if(!dir.exists(file.path(data_directory, "seurat_processing"))){
