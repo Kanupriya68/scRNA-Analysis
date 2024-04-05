@@ -43,7 +43,7 @@ if(!file.exists(merged_seurat_file_path)){
       PercentageFeatureSet(merged_seurat, pattern = "^MT-")
     
     # Add ribosomal protein gene percentage
-    merged_seurat[["percent.ribo"]] <-
+    merged_seurat[["percent.rb"]] <-
       PercentageFeatureSet(merged_seurat, pattern = "^RP[SL]")
     
     exp_metadata <- tibble("sample" = c("1b", "2b", "3b", "3c", "3d", "4b", "4c", "4d", "5b", "5c", "5d"),
