@@ -46,6 +46,15 @@ if(!file.exists(merged_seurat_file_path)){
     merged_seurat[["percent.ribo"]] <-
       PercentageFeatureSet(merged_seurat, pattern = "^RP[SL]")
     
+    exp_metadata <- tibble("sample" = c("1b", "2b", "3b", "3c", "3d", "4b", "4c", "4d", "5b", "5c", "5d"),
+                            "rcib10" = c(100, 0, 95, 95, 95, 90, 90, 90, 80, 80, 80),
+                            "huvec" = c(0, 100, 5, 5, 5, 10, 10, 10, 20, 20, 20),
+                            "target_cells" = c(10000, 10000, 2500, 5000, 10000, 2500, 5000, 10000, 2500, 5000, 10000))
+    
+    merged_seurat@meta.data <- 
+      merged_seurat@meta.data %>% rownames_to_column("barcode") %>% left_join(exp_metadata) %>% 
+      column_to_rownames("barcode")
+    
 
   if(!dir.exists(file.path(data_directory, "seurat_processing"))){
     dir.create(file.path(data_directory, "seurat_processing"))
