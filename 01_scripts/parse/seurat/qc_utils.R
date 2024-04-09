@@ -1,5 +1,5 @@
-## Visualisation playground of processed CiRA data
-## 26/03/2024 ##
+## QC data utils for parse QC plots
+## 09/04/2024 ##
 
 ## Server instance type: r5ad.4xlarge ##
 
