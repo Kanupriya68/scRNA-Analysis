@@ -59,8 +59,8 @@ elbow_plot_pca <- ElbowPlot(merged_seurat_filtered, ndims = 50)
 merged_seurat_filtered <- RunUMAP(merged_seurat_filtered,
                                   dims = 1:50,
                                   n.neighbors = 50, 
-                                  n.epochs = 200, #'put it down to 10 or 20
-                                  min.dist = 0.01, #'
+                                  n.epochs = 200, 
+                                  min.dist = 0.01, 
                                   spread = 1)
 
 
