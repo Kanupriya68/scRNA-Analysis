@@ -42,7 +42,7 @@ if(!file.exists(file.path("00_data", "parse",  "seurat_processing", "metadata_ob
               cell_type = rep("pluri", 15))
     
     saveRDS(marker_df, file.path("00_data", "parse",  "seurat_processing", "metadata_objects", "marker_df.RDS"))
-else{
+}else{
   marker_df <- readRDS(file.path("00_data", "parse",  "seurat_processing", "metadata_objects", "marker_df.RDS"))
   marker_vector <- marker_df$gene %>% unique
 }
