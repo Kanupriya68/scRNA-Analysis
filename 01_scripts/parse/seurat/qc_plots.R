@@ -36,7 +36,7 @@ ggplot(cell_count_df) +
   geom_errorbar(aes(x = sample,
                     ymin = target_cells,
                     ymax = target_cells),
-                linetype = "dashed",ss
+                linetype = "dashed",
                 colour = "red") +
   theme_bw() +
   scale_fill_viridis_d() +
