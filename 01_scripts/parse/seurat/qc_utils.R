@@ -127,7 +127,7 @@ if(!file.exists(file.path("00_data", "parse",  "seurat_processing", "metadata_ob
   
   metadata_post_qc_df <- left_join(metadata_post_qc_df, umap_calculations) %>% left_join(., raw_expression_markers)
   
-  metadata_post_qc_df <- metadata_post_qc_df %>% mutate(full_sample_name = paste0("R", rcib10, "H", huvec, target_cells))
+  metadata_post_qc_df <- metadata_post_qc_df %>% mutate(full_sample_name = paste0("R", rcib10, "_H", huvec,"_", target_cells))
   
   
   
@@ -144,7 +144,7 @@ if(!file.exists(file.path("00_data", "parse", "seurat_processing", "metadata_obj
   metadata_pre_qc_df <- metadata_pre_qc_df %>% 
     mutate(filtered_cell = ifelse(barcode %in% (metadata_post_qc_df %>% pull(barcode)), FALSE, TRUE),
            filtered_cell = factor(filtered_cell, levels = c(TRUE, FALSE)),
-           full_sample_name = paste0("R", rcib10, "H", huvec, target_cells))
+           full_sample_name = paste0("R", rcib10, "_H", huvec,"_", target_cells))
   
   saveRDS(metadata_pre_qc_df, file.path("00_data", "parse", "seurat_processing", "metadata_objects", "metadata_pre_qc.RDS"))
 }else{
