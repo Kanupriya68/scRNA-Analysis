@@ -131,19 +131,14 @@ nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode a
 ### Combining the sublibraries
 ```
 nohup split-pipe --mode comb --sublibraries test_run_1/output_s1 test_run_2/output_s2 test_run_3/output_s3 test_run_4/output_s4 test_run_5/output_s5 test_run_6/output_s6 test_run_7/output_s7 test_run_8/output_s8 --output_dir /efs/multiomics/parse_pipeline/combined >> combined_log.log &
-
 ```
 ### Transferring to S3
 ```
-
 sudo aws s3 sync /efs/multiomics/parse_pipeline s3://multiomics-raw/scRNA_pilot_evaluation/parse_passed/split-pipe-outputs/
 ```
 ### Syncing Seurat outputs to S3 (10/04/2024)
 ```
-
 sudo aws s3 sync /efs/multiomics/git/multiomics_scRNA_parse_evaluation/00_data/parse/seurat_processing s3://multiomics-raw/scRNA_pilot_evaluation/parse_passed/seurat/
-
-
 ```
 
 
