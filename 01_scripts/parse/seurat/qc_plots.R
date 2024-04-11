@@ -34,7 +34,8 @@ cell_count_post_df <-
   summarise(count = n()) %>% 
   ungroup
 
-ggplot(cell_count_pre_df) +
+cc_pre <- 
+  ggplot(cell_count_pre_df) +
   geom_bar(aes(x = full_sample_name, 
                y = count,
                fill = full_sample_name),
@@ -51,7 +52,7 @@ ggplot(cell_count_pre_df) +
   standard_theme
 
 
-ggplot(cell_count_post_df) +
+cc_post <- ggplot(cell_count_post_df) +
   geom_bar(aes(x = full_sample_name, 
                y = count,
                fill = full_sample_name),
@@ -66,6 +67,8 @@ ggplot(cell_count_post_df) +
   ylab("Cell count") + xlab("Sample") +
   scale_fill_viridis_d("Sample") +
   standard_theme
+
+ggarrange(cc_pre, cc_post, common.legend = TRUE, legend = "right")
 
 #### QC plots ####
 ## Box plots ## ----
@@ -173,7 +176,8 @@ ipsc_umap <-
   scale_colour_viridis_c("log SOX2 expression")
 
 #### Cell UMAPs by sample ####
-ggplot(metadata_post_qc_df %>% 
+pure_sample_umap <-
+  ggplot(metadata_post_qc_df %>% 
          filter(sample %in% c("1b", "2b"))) + 
   geom_point(aes(x = umap_1,
                  y = umap_2,
@@ -185,7 +189,8 @@ ggplot(metadata_post_qc_df %>%
   standard_theme +
   facet_wrap(~full_sample_name)
 
-ggplot(metadata_post_qc_df) + 
+all_sample_umap <- 
+  ggplot(metadata_post_qc_df) + 
   geom_point(aes(x = umap_1,
                  y = umap_2,
                  colour = RNA_snn_res.0.05),
@@ -219,27 +224,3 @@ ggplot(cell_type_summary_df) +
   standard_theme +
   scale_y_continuous(limits = c(0, 120), breaks = seq(0, 100, 20)) +
   facet_wrap(~full_sample_name)
-
-
-ggplot(metadata_post_qc_df) +
-  geom_bar(aes(x = full_sample_name, 
-               y = percent.mt,
-               fill = full_sample_name),
-           colour = "black",
-           stat = "summary") +
-  theme_bw() +
-  ylab("Mitochondrial read abundance (%)") + xlab("Sample") +
-  scale_fill_viridis_d("Sample") +
-  standard_theme
-
-
-ggplot(metadata_pre_qc_df) +
-  geom_bar(aes(x = full_sample_name, 
-               y = percent.mt,
-               fill = full_sample_name),
-           colour = "black",
-           stat = "summary") +
-  theme_bw() +
-  ylab("Mitochondrial read abundance (%)") + xlab("Sample") +
-  scale_fill_viridis_d("Sample") +
-  standard_theme
