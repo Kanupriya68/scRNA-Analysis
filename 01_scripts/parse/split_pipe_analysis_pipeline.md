@@ -168,11 +168,12 @@ sudo mkdir s2/combined
 sudo chmod 777 -R /efs/multiomics/parse_pipeline/novogene
 cd /efs/multiomics/parse_pipeline/novogene/s2/
 
-cat /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PARSEVALID1/PARSEVALID1_EKDL240001993-1A_222V7CLT4_L1_1.fq.gz /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PARSEVALID1/PARSEVALID2_EKDL240001993-1A_222V7CLT4_L2_1.fq.gz > combined/S2_R1_cat.fastq.gz
+cat
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PARSEVALID2/PARSEVALID2_EKDL240001993-1A_222V7CLT4_L1_1.fq.gz /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PARSEVALID2/PARSEVALID2_EKDL240001993-1A_222V7CLT4_L2_1.fq.gz > combined/S2_R1_cat.fastq.gz
 
-cat /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PARSEVALID1/PARSEVALID1_EKDL240001993-1A_222V7CLT4_L1_2.fq.gz /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PARSEVALID1/PARSEVALID1_EKDL240001993-1A_222V7CLT4_L2_2.fq.gz > combined/S2_R2_cat.fastq.gz
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PARSEVALID2/PARSEVALID2_EKDL240001993-1A_222V7CLT4_L1_2.fq.gz /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PARSEVALID2/PARSEVALID2_EKDL240001993-1A_222V7CLT4_L1_2.fq.gz > combined/S2_R2_cat.fastq.gz
 
-nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode all --chemistry v2 --genome_dir /efs/share/referenceData/parse/processed/hg38/ --fq1 /efs/multiomics/parse_pipeline/novogene/s2/combined/S2_R1_cat.fastq.gz --fq2 /efs/multiomics/parse_pipeline/novogene/s2/combined/S2_R2_cat.fastq.gz --output_dir /efs/multiomics/parse_pipeline/novogene/s1/output_s1/ >> s2_output.log &
+nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode all --chemistry v2 --genome_dir /efs/share/referenceData/parse/processed/hg38/ --fq1 /efs/multiomics/parse_pipeline/novogene/s2/combined/S2_R1_cat.fastq.gz --fq2 /efs/multiomics/parse_pipeline/novogene/s2/combined/S2_R2_cat.fastq.gz --output_dir /efs/multiomics/parse_pipeline/novogene/s2/output_s2/ >> s2_output.log &
 
 ```
 
