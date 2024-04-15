@@ -193,7 +193,7 @@ nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode a
 ````
 
 ## Sublibrary 4 - 
-````
+```
 cd /efs/multiomics/parse_pipeline/novogene
 sudo mkdir s4
 sudo mkdir s4/combined
@@ -204,7 +204,38 @@ cat /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PAR
 
 cat /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PARSEVALID4/PARSEVALID4_EKDL240001993-1A_222V7CLT4_L1_2.fq.gz /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PARSEVALID4/PARSEVALID4_EKDL240001993-1A_222V7CLT4_L2_2.fq.gz > combined/S4_R2_cat.fastq.gz
 
-````
+nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode all --chemistry v2 --genome_dir /efs/share/referenceData/parse/processed/hg38/ --fq1 /efs/multiomics/parse_pipeline/novogene/s4/combined/S4_R1_cat.fastq.gz --fq2 /efs/multiomics/parse_pipeline/novogene/s4/combined/S4_R2_cat.fastq.gz --output_dir /efs/multiomics/parse_pipeline/novogene/s4/output_s4/ >> s4_output.log &
+```
+
+## Sublibrary 5
+```
+cd /efs/multiomics/parse_pipeline/novogene
+sudo mkdir s5
+sudo mkdir s5/combined
+sudo chmod 777 -R /efs/multiomics/parse_pipeline/novogene
+cd /efs/multiomics/parse_pipeline/novogene/s5/
+
+cat \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID5/PARSEVALID5_EKDL240001994-1A_22375FLT4_L2_1.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID5/PARSEVALID5_EKDL240001994-1A_222V7CLT4_L3_1.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID5/PARSEVALID5_EKDL240001994-1A_222V7CLT4_L4_1.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID5/PARSEVALID5_EKDL240001994-1A_22375FLT4_L6_1.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID5/PARSEVALID5_EKDL240001994-1A_22375FLT4_L7_1.fq.gz > combined/S5_R1_cat.fastq.gz
+
+cat \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID5/PARSEVALID5_EKDL240001994-1A_22375FLT4_L2_2.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID5/PARSEVALID5_EKDL240001994-1A_222V7CLT4_L3_2.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID5/PARSEVALID5_EKDL240001994-1A_222V7CLT4_L4_2.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID5/PARSEVALID5_EKDL240001994-1A_22375FLT4_L6_2.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID5/PARSEVALID5_EKDL240001994-1A_22375FLT4_L7_2.fq.gz > combined/S5_R2_cat.fastq.gz
+
+```
+
+## Sublibrary 6
+## Sublibrary 7
+
+
+
 ## Sublibrary 8 - 
 ```
 cat \
