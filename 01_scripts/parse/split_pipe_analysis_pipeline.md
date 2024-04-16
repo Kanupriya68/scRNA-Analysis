@@ -192,7 +192,7 @@ nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode a
 
 ````
 
-## Sublibrary 4 - 
+## Sublibrary 4 - run on 16/04/2024
 ```
 cd /efs/multiomics/parse_pipeline/novogene
 sudo mkdir s4
@@ -228,6 +228,8 @@ cat \
 /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID5/PARSEVALID5_EKDL240001994-1A_222V7CLT4_L4_2.fq.gz \
 /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID5/PARSEVALID5_EKDL240001994-1A_22375FLT4_L6_2.fq.gz \
 /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID5/PARSEVALID5_EKDL240001994-1A_22375FLT4_L7_2.fq.gz > combined/S5_R2_cat.fastq.gz
+
+nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode all --chemistry v2 --genome_dir /efs/share/referenceData/parse/processed/hg38/ --fq1 /efs/multiomics/parse_pipeline/novogene/s5/combined/S5_R1_cat.fastq.gz --fq2 /efs/multiomics/parse_pipeline/novogene/s5/combined/S5_R2_cat.fastq.gz --output_dir /efs/multiomics/parse_pipeline/novogene/s5/output_s5/ >> s5_output.log &
 
 ```
 
