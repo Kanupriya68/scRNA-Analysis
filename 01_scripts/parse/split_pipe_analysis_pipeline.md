@@ -251,17 +251,34 @@ cat \
 /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID6/PARSEVALID6_EKDL240001994-1A_222V7CLT4_L3_2.fq.gz \
 /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID6/PARSEVALID6_EKDL240001994-1A_222V7CLT4_L4_2.fq.gz \
 /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID6/PARSEVALID6_EKDL240001994-1A_22375FLT4_L6_2.fq.gz \
-/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID6/PARSEVALID6_EKDL240001994-1A_22375FLT4_L7_2.fq.gz > combined/S5_R2_cat.fastq.gz
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID6/PARSEVALID6_EKDL240001994-1A_22375FLT4_L7_2.fq.gz > combined/S6_R2_cat.fastq.gz
 
-
-#[ -e "/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID6/PARSEVALID6_EKDL240001994-1A_22375FLT4_L7_1.fq.gz" ] && echo "File exists" || echo "File does not exist"
 
 
 ```
 
 ## Sublibrary 7
+```
+cd /efs/multiomics/parse_pipeline/novogene
+sudo mkdir s7
+sudo mkdir s7/combined
+sudo chmod 777 -R /efs/multiomics/parse_pipeline/novogene
+cd /efs/multiomics/parse_pipeline/novogene/s7/
 
+cat \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID7/PARSEVALID7_EKDL240001994-1A_22375FLT4_L2_1.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID7/PARSEVALID7_EKDL240001994-1A_222V7CLT4_L3_1.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID7/PARSEVALID7_EKDL240001994-1A_222V7CLT4_L4_1.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID7/PARSEVALID7_EKDL240001994-1A_22375FLT4_L6_1.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID7/PARSEVALID7_EKDL240001994-1A_22375FLT4_L7_1.fq.gz > combined/S7_R1_cat.fastq.gz
 
+cat \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID7/PARSEVALID7_EKDL240001994-1A_22375FLT4_L2_2.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID7/PARSEVALID7_EKDL240001994-1A_222V7CLT4_L3_2.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID7/PARSEVALID7_EKDL240001994-1A_222V7CLT4_L4_2.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID7/PARSEVALID7_EKDL240001994-1A_22375FLT4_L6_2.fq.gz \
+/efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_02/01.RawData/PARSEVALID7/PARSEVALID7_EKDL240001994-1A_22375FLT4_L7_2.fq.gz > combined/S7_R2_cat.fastq.gz
+```
 
 ## Sublibrary 8 - 
 ```
