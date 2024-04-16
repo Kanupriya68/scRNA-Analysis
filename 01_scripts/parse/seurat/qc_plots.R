@@ -85,7 +85,7 @@ pre_bp <-
                  position = position_jitterdodge(), show.legend = FALSE) + 
       theme_classic() +
       ylab(feature) + xlab("Sample name") +
-      geom_hline(yintercept = high_limit, color = "red", linetype = "dashed") +  # Lower limit
+      geom_hline(yintercept = high_limit, color = "red", linetype = "dashed") + 
       geom_hline(yintercept = low_limit, color = "red", linetype = "dashed") + 
       scale_fill_viridis_d("") +
       standard_theme
@@ -102,7 +102,7 @@ post_bp <-
                  position = position_jitterdodge(), show.legend = FALSE) + 
       theme_classic() +
       ylab(feature) + xlab("Sample name") +
-      geom_hline(yintercept = high_limit, color = "red", linetype = "dashed") +  # Lower limit
+      geom_hline(yintercept = high_limit, color = "red", linetype = "dashed") + 
       geom_hline(yintercept = low_limit, color = "red", linetype = "dashed") + 
       scale_fill_viridis_d("") +
       standard_theme
