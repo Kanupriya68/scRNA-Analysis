@@ -174,7 +174,7 @@ nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode a
 
 ````
 
-## Sublibrary 3 - run on 15/04/2024. Not yet re-run
+## Sublibrary 3 - run on 15/04/2024. Re-run 22/04/2024
 ````
 cd /efs/multiomics/parse_pipeline/novogene
 sudo mkdir s3
