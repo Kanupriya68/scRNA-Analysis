@@ -302,6 +302,11 @@ cat \
 nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode all --chemistry v2 --genome_dir /efs/share/referenceData/parse/processed/hg38/ --fq1 /efs/multiomics/parse_pipeline/novogene/s8/combined/S8_R1_cat.fastq.gz --fq2 /efs/multiomics/parse_pipeline/novogene/s8/combined/S8_R2_cat.fastq.gz --output_dir /efs/multiomics/parse_pipeline/novogene/s8/output_s8/ >> s8_output.log &
 ````
 
+## Combined - run on 22/04/2024 
+
+```
+nohup split-pipe --mode comb --sublibraries s1/output_s1 s2/output_s2 s3/output_s3 s4/output_s4 s5/output_s5 s6/output_s6 s7/output_s7 s8/output_s8 --output_dir /efs/multiomics/parse_pipeline/novogene/combined >> combined_log.log &
+```
 
 
 
