@@ -285,7 +285,13 @@ nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode a
 
 ## Sublibrary 8 - run on 19/04/2024
 ```
-cat \
+cd /efs/multiomics/parse_pipeline/novogene
+sudo mkdir s8
+sudo mkdir s8/combined
+sudo chmod 777 -R /efs/multiomics/parse_pipeline/novogene
+cd /efs/multiomics/parse_pipeline/novogene/s8/
+
+at \
 /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PARSEVALID8/PARSEVALID8_EKDL240001994-1A_22375FLT4_L2_1.fq.gz \
 /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PARSEVALID8/PARSEVALID8_EKDL240001994-1A_222V7CLT4_L3_1.fq.gz \
 /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PARSEVALID8/PARSEVALID8_EKDL240001994-1A_222V7CLT4_L4_1.fq.gz \
