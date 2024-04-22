@@ -52,7 +52,7 @@ if(!file.exists(file.path("00_data", "parse",  "seurat_processing", "metadata_ob
         "YIPF3",
         "SMAD1",
         "LEO1",
-        "MACROH2A2",
+        "H2AFY2", #"MACROH2A2",
         "CCDC43",
         "NKD1",
         "DNAJA2",
