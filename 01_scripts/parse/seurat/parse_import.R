@@ -1,4 +1,3 @@
-
 #### Parse scRNA seq - Seurat creation ####
 ## Script used to read raw data from mounted volume and create merged Seurat objects ##
 ## 26/03/24 ##
