@@ -53,7 +53,7 @@ nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode a
 
 ````
 
-## Sublibrary 4 - run on 16/04/2024. Not yet re-run
+## Sublibrary 4 - run on 16/04/2024.  Re-run 22/04/2024
 ```
 cd /efs/multiomics/parse_pipeline/novogene
 sudo mkdir s4
@@ -68,7 +68,7 @@ cat /efs/multiomics/parse_novogene/raw/X204SC24021331-Z01-F001_01/01.RawData/PAR
 nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode all --chemistry v2 --genome_dir /efs/share/referenceData/parse/processed/hg38/ --fq1 /efs/multiomics/parse_pipeline/novogene/s4/combined/S4_R1_cat.fastq.gz --fq2 /efs/multiomics/parse_pipeline/novogene/s4/combined/S4_R2_cat.fastq.gz --output_dir /efs/multiomics/parse_pipeline/novogene/s4/output_s4/ --sample 1b A1-A5 --sample 2b A6-A10 --sample 3b A11-B3 --sample 3c B4-B8 --sample 3d B9-B12 --sample 4b C1-C4 --sample 4c C5-C8 --sample 4d C9-C12 --sample 5b D1-D4 --sample 5c D5-D8 --sample 5d D9-D12 >> s4_output.log &
 ```
 
-## Sublibrary 5 - run on 16/04/2024. Not yet re-run
+## Sublibrary 5 - run on 16/04/2024.  Re-run 22/04/2024
 ```
 cd /efs/multiomics/parse_pipeline/novogene
 sudo mkdir s5
@@ -94,7 +94,7 @@ nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode a
 
 ```
 
-## Sublibrary 6 - run on 16/04/2024. Not yet re-run
+## Sublibrary 6 - run on 16/04/2024.  Re-run 23/04/2024
 ```
 cd /efs/multiomics/parse_pipeline/novogene
 sudo mkdir s6
@@ -120,7 +120,7 @@ nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode a
 
 ```
 
-## Sublibrary 7 - run on 19/04/2024. Not yet re-run
+## Sublibrary 7 - run on 19/04/2024.  Re-run 23/04/2024
 ```
 cd /efs/multiomics/parse_pipeline/novogene
 sudo mkdir s7
@@ -146,7 +146,7 @@ nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode a
 
 ```
 
-## Sublibrary 8 - run on 19/04/2024. Not yet re-run
+## Sublibrary 8 - run on 19/04/2024.  Re-run 23/04/2024
 ```
 cd /efs/multiomics/parse_pipeline/novogene
 sudo mkdir s8
