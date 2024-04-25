@@ -177,3 +177,7 @@ nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode a
 nohup split-pipe --mode comb --sublibraries s1/output_s1 s2/output_s2 s3/output_s3 s4/output_s4 s5/output_s5 s6/output_s6 s7/output_s7 s8/output_s8 --output_dir /efs/multiomics/parse_pipeline/novogene/combined >> combined/combined_log.log &
 ```
 
+## Transfer split-pipe outputs to S3:
+```
+sudo aws s3 sync /efs/multiomics/parse_pipeline/novogene s3://multiomics-raw/scRNA_pilot_evaluation/parse_novogene/split-pipe-outputs/
+```
