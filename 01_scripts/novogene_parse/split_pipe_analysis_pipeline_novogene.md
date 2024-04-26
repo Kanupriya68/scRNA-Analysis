@@ -146,7 +146,7 @@ nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode a
 
 ```
 
-## Sublibrary 8 - run on 19/04/2024.  Re-run 23/04/2024
+## Sublibrary 8 - run on 19/04/2024. Re-run 23/04/2024
 ```
 cd /efs/multiomics/parse_pipeline/novogene
 sudo mkdir s8
@@ -171,9 +171,13 @@ cat \
 nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode all --chemistry v2 --genome_dir /efs/share/referenceData/parse/processed/hg38/ --fq1 /efs/multiomics/parse_pipeline/novogene/s8/combined/S8_R1_cat.fastq.gz --fq2 /efs/multiomics/parse_pipeline/novogene/s8/combined/S8_R2_cat.fastq.gz --output_dir /efs/multiomics/parse_pipeline/novogene/s8/output_s8/ --sample 1b A1-A5 --sample 2b A6-A10 --sample 3b A11-B3 --sample 3c B4-B8 --sample 3d B9-B12 --sample 4b C1-C4 --sample 4c C5-C8 --sample 4d C9-C12 --sample 5b D1-D4 --sample 5c D5-D8 --sample 5d D9-D12 >> s8_output.log &
 ````
 
-## Combined - run on 22/04/2024. Not yet re-run
+## Combined - run on 22/04/2024. Re-run 24/04/2024
 
 ```
-nohup split-pipe --mode comb --sublibraries s1/output_s1 s2/output_s2 s3/output_s3 s4/output_s4 s5/output_s5 s6/output_s6 s7/output_s7 s8/output_s8 --output_dir /efs/multiomics/parse_pipeline/novogene/combined >> combined_log.log &
+nohup split-pipe --mode comb --sublibraries s1/output_s1 s2/output_s2 s3/output_s3 s4/output_s4 s5/output_s5 s6/output_s6 s7/output_s7 s8/output_s8 --output_dir /efs/multiomics/parse_pipeline/novogene/combined >> combined/combined_log.log &
 ```
 
+## Transfer split-pipe outputs to S3:
+```
+sudo aws s3 sync /efs/multiomics/parse_pipeline/novogene s3://multiomics-raw/scRNA_pilot_evaluation/parse_novogene/split-pipe-outputs/
+```

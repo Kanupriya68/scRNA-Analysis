@@ -85,6 +85,8 @@ wget https://objectstorage.uk-london-1.oraclecloud.com/p/bgGHyK0LqvSH2_N0uKz_A-j
 wget https://objectstorage.uk-london-1.oraclecloud.com/p/bgGHyK0LqvSH2_N0uKz_A-jutKBpz87W1THPxoFw4dpqDNwjgweNtZEFwgR_-yTI/n/cnyr09qj8zbo/b/england-data/o/out/CP2024020700011/X204SC24021331-Z01-F001/X204SC24021331-Z01-F001_02.tar
 wget https://objectstorage.uk-london-1.oraclecloud.com/p/bgGHyK0LqvSH2_N0uKz_A-jutKBpz87W1THPxoFw4dpqDNwjgweNtZEFwgR_-yTI/n/cnyr09qj8zbo/b/england-data/o/out/CP2024020700011/X204SC24021331-Z01-F001/checkSize.xls
 
+sudo aws s3 cp --recursive /efs/multiomics/parse_novogene/raw s3://multiomics-raw/scRNA_pilot_evaluation/parse_novogene
+
 ```
 
 ---
