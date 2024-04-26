@@ -1,4 +1,4 @@
-#### Parse novogene scRNA seq - Seurat creation ####
+#### Parse scRNA seq - Seurat creation ####
 ## Script used to read raw data from mounted volume and create merged Seurat objects ##
 ## 23/04/24 ##
 
@@ -13,10 +13,8 @@ library(patchwork)
 setwd(file.path("/efs", "multiomics", "git", "multiomics_scRNA_parse_evaluation"))
 
 #### Load parse data from directory ####
-data_directory <- file.path("00_data", "parse")
-
-parse_output_dir <- file.path("/efs", "multiomics", "parse_pipeline", "novogene", "old_combined",
-                              "combined", "all-sample", "DGE_filtered")
+data_directory <- file.path("00_data", "novogene_parse")
+parse_output_dir <- file.path("/efs", "multiomics", "parse_pipeline", "novogene", "combined", "all-sample", "DGE_filtered")
 merged_seurat_file_path <- file.path(data_directory, "seurat_processing", "merged_object.rds")
 
 if(!file.exists(merged_seurat_file_path)){
@@ -54,7 +52,8 @@ if(!file.exists(merged_seurat_file_path)){
   
   merged_seurat@meta.data <- 
     merged_seurat@meta.data %>% rownames_to_column("barcode") %>% left_join(exp_metadata) %>% 
-    column_to_rownames("barcode")
+    column_to_rownames("barcode") %>% 
+    mutate(provider = "novogene")
   
   
   if(!dir.exists(file.path(data_directory, "seurat_processing"))){
