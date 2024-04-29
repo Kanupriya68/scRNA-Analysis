@@ -89,6 +89,12 @@ sudo aws s3 cp --recursive /efs/multiomics/parse_novogene/raw s3://multiomics-ra
 
 ```
 
+## Sync Seurat outputs with S3 - Last done 29/04/2024
+```
+sudo aws s3 sync /efs/multiomics/git/multiomics_scRNA_parse_evaluation/00_data s3://multiomics-raw/scRNA_pilot_evaluation/seurat_outputs --delete
+
+```
+
 ---
 ## Notes:
 * This is performed on the multi-omics project to assess the performance of the Parse biosciences indexing kit
