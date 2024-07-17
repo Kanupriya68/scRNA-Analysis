@@ -20,9 +20,18 @@ library(TidyMultiqc)
 source(file.path("01_scripts", "utils.R"))
 source(file.path("01_scripts", "10X", "seurat", "QC_utils.R"))
 
+#### Paths and loading data ####
+setwd(file.path("/efs", "multiomics", "git", "multiomics_scRNA_parse_evaluation","00_data"))
+data_directory_10x <- file.path(getwd(), "10X")
+
+preqc_10X_metadata_path <- file.path(data_directory_10x, "seurat_processing", "metadata_objects","metadata_pre_qc.RDS")
+postqc_10X_metadata_path <- file.path(data_directory_10x, "seurat_processing", "metadata_objects","metadata_post_qc.RDS")
+metadata_pre_qc_10X_df <- readRDS(preqc_10X_metadata_path)
+metadata_post_qc_10X_df <- readRDS(postqc_10X_metadata_path)
+
 #### Cell count ####
 cell_count_pre_df <- 
-  metadata_pre_qc_df %>% 
+  metadata_pre_qc_10X_df %>% 
   group_by(full_sample_name) %>%
   summarise(count = n()) %>% 
   ungroup%>%
@@ -31,14 +40,14 @@ cell_count_pre_df <-
 
 
 cell_count_post_df <- 
-  metadata_post_qc_df %>% 
+  metadata_post_qc_10X_df %>% 
   group_by(full_sample_name) %>%
   summarise(count = n()) %>% 
   ungroup%>%
   mutate(target_cells = case_when(str_detect(full_sample_name,"_10000")~"10000"))%>%
   mutate_at(c('count','target_cells'),as.numeric)
 
-cc_pre <- 
+cc_pre_10x <- 
   ggplot(cell_count_pre_df) +
   geom_bar(aes(x = full_sample_name, 
                y = count,
@@ -51,13 +60,14 @@ cc_pre <-
                 linetype = "dashed",
                 colour = "red") +
   theme_bw() +
-  ylab("Cell count") + xlab("Sample") +
-  scale_fill_viridis_d("Sample") +
-  ggtitle("Pre-QC")+
-  standard_theme
+  ylab("Cell count") + xlab("Sample (cell proportion)") +
+  scale_fill_viridis_d("Sample (cell proportion)") +
+  ggtitle("10X Pre-QC")+
+  standard_theme+
+  theme(axis.text.x = element_text(angle = 90, size = 8))
 
 
-cc_post <- ggplot(cell_count_post_df) +
+cc_post_10x <- ggplot(cell_count_post_df) +
   geom_bar(aes(x = full_sample_name, 
                y = count,
                fill = full_sample_name),
@@ -69,12 +79,34 @@ cc_post <- ggplot(cell_count_post_df) +
                 linetype = "dashed",
                 colour = "red") +
   theme_bw() +
-  ylab("Cell count") + xlab("Sample") +
-  scale_fill_viridis_d("Sample") +
-  ggtitle("Post-QC")+
-  standard_theme
+  ylab("Cell count") + xlab("Sample (cell proportion)") +
+  scale_fill_viridis_d("Sample (cell proportion)") +
+  ggtitle("10X Post-QC")+
+  standard_theme+
+  theme(axis.text.x = element_text(angle = 90, size=8))
 
-ggarrange(cc_pre, cc_post, common.legend = TRUE, legend = "right")
+qc_plot_file_path <- file.path(data_directory, "seurat_processing", "cc_pre_10x.rds")
+
+if(!file.exists(qc_plot_file_path)){
+  saveRDS(cc_pre_10x, file = qc_plot_file_path)
+}else{
+  cc_pre_10x <- readRDS(qc_plot_file_path)
+}
+
+qc_plot_file_path <- file.path(data_directory, "seurat_processing", "cc_post_10x.rds")
+
+if(!file.exists(qc_plot_file_path)){
+  saveRDS(cc_post_10x, file = qc_plot_file_path)
+}else{
+  cc_post_10x <- readRDS(qc_plot_file_path)
+}
+
+cc_pre <- cc_pre + ylim(0,15000)
+cc_post <- cc_post + ylim(0,15000)
+cc_post_10x <- cc_post_10x + ylim(0,15000)
+
+ggarrange(cc_pre_10x, cc_pre, common.legend = FALSE, legend = "right")
+ggarrange(cc_post_10x, cc_post, common.legend = FALSE, legend = "right")
 
 #### QC plots ####
 ## Box plots ## ----
@@ -160,7 +192,7 @@ ggarrange(plotlist = ridge_post, common.legend = TRUE, legend = "right")
 
 #### Cell identification ####
 huvec_umap <- 
-  ggplot(metadata_post_qc_df) + 
+  ggplot(metadata_post_qc_10x) + 
   geom_point(aes(x = umap_1,
                  y = umap_2,
                  colour = log(PECAM1)),
@@ -171,7 +203,7 @@ huvec_umap <-
   scale_colour_viridis_c("log PECAM1 expression")
 
 huvec_umap_2 <- 
-  ggplot(metadata_post_qc_df) + 
+  ggplot(metadata_post_qc_10x) + 
   geom_point(aes(x = umap_1,
                  y = umap_2,
                  colour = log(TXNRD2)),
@@ -182,7 +214,7 @@ huvec_umap_2 <-
   scale_colour_viridis_c("log TXNRD2 expression")
 
 ipsc_umap <- 
-  ggplot(metadata_post_qc_df) + 
+  ggplot(metadata_post_qc_10x) + 
   geom_point(aes(x = umap_1,
                  y = umap_2,
                  colour = log(SOX2)),
@@ -191,6 +223,9 @@ ipsc_umap <-
   theme_bw() + 
   standard_theme +
   scale_colour_viridis_c("log SOX2 expression")
+
+ggarrange(huvec_umap ,ipsc_umap, common.legend = FALSE, legend = "right",
+          ncol = 1)
 
 #### Cell UMAPs by sample ####
 pure_sample_umap <-
