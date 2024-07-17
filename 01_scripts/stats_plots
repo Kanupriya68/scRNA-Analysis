@@ -1,0 +1,389 @@
+## DoubletFinder prediction ##
+## Script used to predict doublets on raw CellRanger Seurat objects ##
+## 17/06/2024 ##
+
+library(Seurat)
+library(dplyr)
+library(DoubletFinder)
+library(tibble)
+library(ggstats)
+library(ggplot2)
+library(stringr)
+library(ggstatsplot)
+
+#### Paths and loading data ####
+setwd(file.path("/efs", "multiomics", "git", "multiomics_scRNA_parse_evaluation","00_data"))
+data_directory_10x <- file.path(getwd(), "10X")
+data_directory_parse <- file.path(getwd(), "parse")
+
+merged_seurat_file_path_10x <- file.path(data_directory_10x, "seurat_processing","metadata_objects" ,"metadata_post_qc.RDS")
+merged_seurat_file_path_parse <- file.path(data_directory_parse, "seurat_processing", "metadata_objects","doublet_filtered_parse_metadata.rds")
+metadata_file_path_doublets <- file.path(data_directory_10x, "seurat_processing","doublet_filtered_df.RDS")
+
+metadata_post_qc_10x <- readRDS(merged_seurat_file_path_10x)
+doublet_filtered_metadata_parse <- readRDS(merged_seurat_file_path_parse)
+doublet_filtered_metadata_10X <- readRDS(metadata_file_path_doublets)
+
+#Since doublet_filtered_metadata_10X is the df with all singlets, we will proceed with it for visualization and stats
+#Remove uncommon samples between 10X and Parse
+metadata_post_qc_parse_common_samples <- doublet_filtered_metadata_parse %>%
+  filter(!str_detect(full_sample_name,'2500|5000'))
+
+feature_count_parse <- doublet_filtered_metadata_parse %>%
+  group_by(full_sample_name,nFeature_RNA,nCount_RNA,percent.mt,percent.rb) %>%
+  summarise(count = n()) %>% 
+  ungroup%>%
+  mutate(tech = 'Parse')%>%
+  rename(percent.ribo = 'percent.rb')
+
+feature_count_10x <- doublet_filtered_metadata_10X %>%
+  group_by(full_sample_name,nFeature_RNA,nCount_RNA,percent.mt,percent.ribo) %>%
+  summarise(count = n()) %>% 
+  ungroup%>%
+  mutate(tech = '10X')
+
+combined_feature_count <- rbind(feature_count_10x,feature_count_parse)
+
+#Plot
+g1 <- ggbetweenstats(data = combined_feature_count,
+                     x = tech,
+                     y = nFeature_RNA)
+
+g2 <- ggbetweenstats(data = combined_feature_count,
+                     x = tech,
+                     y = nCount_RNA)
+
+g3 <- ggbetweenstats(data = combined_feature_count,
+                     x = tech,
+                     y = percent.mt)
+
+g4 <- ggbetweenstats(data = combined_feature_count,
+                     x = tech,
+                     y = percent.ribo)
+
+ggarrange(g1, g2, g3,g4,common.legend = TRUE, legend = "right",
+          nrow = 2, ncol = 2)
+
+r1 <- combined_feature_count %>%
+  filter(full_sample_name == 'R0_H100_10000')%>%
+  mutate(log_nfeature_RNA = log10(nFeature_RNA))%>%
+  ggbetweenstats(
+    x = tech,
+    y = log_nfeature_RNA,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Number of Genes per cell (log10)",
+    title = paste0("R0_H100_10000"," : Genes per cell"),
+    ggtheme = theme_classic()
+  )
+
+r2 <- combined_feature_count %>%
+  filter(full_sample_name == 'R100_H0_10000')%>%
+  mutate(log_nfeature_RNA = log10(nFeature_RNA))%>%
+  ggbetweenstats(
+    x = tech,
+    y = log_nfeature_RNA,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Number of Genes per cell (log10)",
+    title = paste0("R100_H0_10000"," : Genes per cell"),
+    ggtheme = theme_classic()
+  )
+
+r3 <- combined_feature_count %>%
+  filter(full_sample_name == 'R80_H20_10000')%>%
+  mutate(log_nfeature_RNA = log10(nFeature_RNA))%>%
+  ggbetweenstats(
+    x = tech,
+    y = log_nfeature_RNA,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Number of Genes per cell (log10)",
+    title = paste0("R80_H20_10000"," : Genes per cell"),
+    ggtheme = theme_classic()
+  )
+
+r4 <- combined_feature_count %>%
+  filter(full_sample_name == 'R90_H10_10000')%>%
+  mutate(log_nfeature_RNA = log10(nFeature_RNA))%>%
+  ggbetweenstats(
+    x = tech,
+    y = log_nfeature_RNA,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Number of Genes per cell (log10)",
+    title = paste0("R90_H10_10000"," : Genes per cell"),
+    ggtheme = theme_classic()
+  )
+
+r5 <- combined_feature_count %>%
+  filter(full_sample_name == 'R95_H5_10000')%>%
+  mutate(log_nfeature_RNA = log10(nFeature_RNA))%>%
+  ggbetweenstats(
+    x = tech,
+    y = log_nfeature_RNA,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Number of Genes per cell (log10)",
+    title = paste0("R95_H5_10000"," : Genes per cell"),
+    ggtheme = theme_classic()
+  )
+
+
+ggarrange(r1, r2, r3,r4,r5,common.legend = TRUE, legend = "right",
+          nrow = 2, ncol = 3)
+
+t1 <- combined_feature_count %>%
+  filter(full_sample_name == 'R0_H100_10000')%>%
+  mutate(log_nCount_RNA = log10(nCount_RNA))%>%
+  ggbetweenstats(
+    x = tech,
+    y = log_nCount_RNA,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Number of UMIs per cell (log10)",
+    title = paste0("R0_H100_10000"," : UMIs per cell"),
+    ggtheme = theme_classic()
+  )
+
+t2 <- combined_feature_count %>%
+  filter(full_sample_name == 'R100_H0_10000')%>%
+  mutate(log_nCount_RNA = log10(nCount_RNA))%>%
+  ggbetweenstats(
+    x = tech,
+    y = log_nCount_RNA,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Number of UMIs per cell (log10)",
+    title = paste0("R100_H0_10000"," : UMIs per cell"),
+    ggtheme = theme_classic()
+  )
+
+t3 <- combined_feature_count %>%
+  filter(full_sample_name == 'R80_H20_10000')%>%
+  mutate(log_nCount_RNA = log10(nCount_RNA))%>%
+  ggbetweenstats(
+    x = tech,
+    y = log_nCount_RNA,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Number of UMIs per cell (log10)",
+    title = paste0("R80_H20_10000"," : UMIs per cell"),
+    ggtheme = theme_classic()
+  )
+
+t4 <- combined_feature_count %>%
+  filter(full_sample_name == 'R90_H10_10000')%>%
+  mutate(log_nCount_RNA = log10(nCount_RNA))%>%
+  ggbetweenstats(
+    x = tech,
+    y = log_nCount_RNA,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Number of UMIs per cell (log10)",
+    title = paste0("R90_H10_10000"," : UMIs per cell"),
+    ggtheme = theme_classic()
+  )
+
+t5 <- combined_feature_count %>%
+  filter(full_sample_name == 'R95_H5_10000')%>%
+  mutate(log_nCount_RNA = log10(nCount_RNA))%>%
+  ggbetweenstats(
+    x = tech,
+    y = log_nCount_RNA,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Number of UMIs per cell (log10)",
+    title = paste0("R95_H5_10000"," : UMIs per cell"),
+    ggtheme = theme_classic()
+  )
+
+
+ggarrange(t1, t2, t3,t4,t5,common.legend = TRUE, legend = "right",
+          nrow = 2, ncol = 3)
+
+u1 <- combined_feature_count %>%
+  filter(full_sample_name == 'R0_H100_10000')%>%
+  ggbetweenstats(
+    x = tech,
+    y = percent.mt,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Mitochondrial Read %",
+    title = paste0("R0_H100_10000"," : Mitochondrial Read Percentage"),
+    ggtheme = theme_classic()
+  )
+
+u2 <- combined_feature_count %>%
+  filter(full_sample_name == 'R100_H0_10000')%>%
+  ggbetweenstats(
+    x = tech,
+    y = percent.mt,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Mitochondrial Read %",
+    title = paste0("R100_H0_10000"," : Mitochondrial Read Percentage"),
+    ggtheme = theme_classic()
+  )
+
+u3 <- combined_feature_count %>%
+  filter(full_sample_name == 'R80_H20_10000')%>%
+  ggbetweenstats(
+    x = tech,
+    y = percent.mt,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Mitochondrial Read %",
+    title = paste0("R80_H20_10000"," : Mitochondrial Read Percentage"),
+    ggtheme = theme_classic()
+  )
+
+u4 <- combined_feature_count %>%
+  filter(full_sample_name == 'R90_H10_10000')%>%
+  ggbetweenstats(
+    x = tech,
+    y = percent.mt,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Mitochondrial Read %",
+    title = paste0("R90_H10_10000"," : Mitochondrial Read Percentage"),
+    ggtheme = theme_classic()
+  )
+
+u5 <- combined_feature_count %>%
+  filter(full_sample_name == 'R95_H5_10000')%>%
+  ggbetweenstats(
+    x = tech,
+    y = percent.mt,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Mitochondrial Read %",
+    title = paste0("R95_H5_10000"," : Mitochondrial Read Percentage"),
+    ggtheme = theme_classic()
+  )
+
+ggarrange(u1, u2, u3,u4,u5,common.legend = TRUE, legend = "right",
+          nrow = 2, ncol = 3)
+
+h1 <- combined_feature_count %>%
+  filter(full_sample_name == 'R0_H100_10000')%>%
+  ggbetweenstats(
+    x = tech,
+    y = percent.ribo,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Ribosomal Read %",
+    title = paste0("R0_H100_10000"," : Ribosomal Read Percentage"),
+    ggtheme = theme_classic()
+  )
+
+h2 <- combined_feature_count %>%
+  filter(full_sample_name == 'R100_H0_10000')%>%
+  ggbetweenstats(
+    x = tech,
+    y = percent.ribo,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Ribosomal Read %",
+    title = paste0("R100_H0_10000"," : Ribosomal Read Percentage"),
+    ggtheme = theme_classic()
+  )
+
+h3 <- combined_feature_count %>%
+  filter(full_sample_name == 'R80_H20_10000')%>%
+  ggbetweenstats(
+    x = tech,
+    y = percent.ribo,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Ribosomal Read %",
+    title = paste0("R80_H20_10000"," : Ribosomal Read Percentage"),
+    ggtheme = theme_classic()
+  )
+
+h4 <- combined_feature_count %>%
+  filter(full_sample_name == 'R90_H10_10000')%>%
+  ggbetweenstats(
+    x = tech,
+    y = percent.ribo,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Ribosomal Read %",
+    title = paste0("R90_H10_10000"," : Ribosomal Read Percentage"),
+    ggtheme = theme_classic()
+  )
+
+h5 <- combined_feature_count %>%
+  filter(full_sample_name == 'R95_H5_10000')%>%
+  ggbetweenstats(
+    x = tech,
+    y = percent.ribo,
+    type = "p",
+    pairwise.display = 'all',
+    pairwise.comparisons = FALSE,
+    outlier.tagging = TRUE,
+    outlier.label = Run,
+    ylab = "Ribosomal Read %",
+    title = paste0("R95_H5_10000"," : Ribosomal Read Percentage"),
+    ggtheme = theme_classic()
+  )
+
+ggarrange(h1, h2, h3,h4,h5,common.legend = TRUE, legend = "right",
+          nrow = 2, ncol = 3)
