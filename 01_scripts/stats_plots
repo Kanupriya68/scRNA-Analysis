@@ -15,18 +15,24 @@ library(ggstatsplot)
 setwd(file.path("/efs", "multiomics", "git", "multiomics_scRNA_parse_evaluation","00_data"))
 data_directory_10x <- file.path(getwd(), "10X")
 data_directory_parse <- file.path(getwd(), "parse")
+data_directory_np <- file.path(getwd(), "novogene_parse")
 
 merged_seurat_file_path_10x <- file.path(data_directory_10x, "seurat_processing","metadata_objects" ,"metadata_post_qc.RDS")
 merged_seurat_file_path_parse <- file.path(data_directory_parse, "seurat_processing", "metadata_objects","doublet_filtered_parse_metadata.rds")
 metadata_file_path_doublets <- file.path(data_directory_10x, "seurat_processing","doublet_filtered_df.RDS")
+merged_seurat_file_path_novogene <- file.path(data_directory_np, "seurat_processing","metadata_objects" ,"doublet_df_novogene_metadata.rds")
 
 metadata_post_qc_10x <- readRDS(merged_seurat_file_path_10x)
+metadata_post_qc_novogene <- readRDS(merged_seurat_file_path_novogene)
 doublet_filtered_metadata_parse <- readRDS(merged_seurat_file_path_parse)
 doublet_filtered_metadata_10X <- readRDS(metadata_file_path_doublets)
 
 #Since doublet_filtered_metadata_10X is the df with all singlets, we will proceed with it for visualization and stats
 #Remove uncommon samples between 10X and Parse
 metadata_post_qc_parse_common_samples <- doublet_filtered_metadata_parse %>%
+  filter(!str_detect(full_sample_name,'2500|5000'))
+
+metadata_post_qc_novogene_common_samples <- metadata_post_qc_novogene %>%
   filter(!str_detect(full_sample_name,'2500|5000'))
 
 feature_count_parse <- doublet_filtered_metadata_parse %>%
@@ -42,7 +48,14 @@ feature_count_10x <- doublet_filtered_metadata_10X %>%
   ungroup%>%
   mutate(tech = '10X')
 
-combined_feature_count <- rbind(feature_count_10x,feature_count_parse)
+feature_count_novogene <- metadata_post_qc_novogene %>%
+  group_by(full_sample_name,nFeature_RNA,nCount_RNA,percent.mt,percent.rb) %>%
+  summarise(count = n()) %>% 
+  ungroup%>%
+  mutate(tech = 'Novogene Parse')%>%
+  rename(percent.ribo = 'percent.rb')
+
+combined_feature_count <- rbind(feature_count_10x,feature_count_parse,feature_count_novogene)
 
 #Plot
 g1 <- ggbetweenstats(data = combined_feature_count,
@@ -62,7 +75,7 @@ g4 <- ggbetweenstats(data = combined_feature_count,
                      y = percent.ribo)
 
 ggarrange(g1, g2, g3,g4,common.legend = TRUE, legend = "right",
-          nrow = 2, ncol = 2)
+          nrow = 3, ncol = 2)
 
 r1 <- combined_feature_count %>%
   filter(full_sample_name == 'R0_H100_10000')%>%
@@ -78,7 +91,10 @@ r1 <- combined_feature_count %>%
     ylab = "Number of Genes per cell (log10)",
     title = paste0("R0_H100_10000"," : Genes per cell"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
 r2 <- combined_feature_count %>%
   filter(full_sample_name == 'R100_H0_10000')%>%
@@ -94,7 +110,10 @@ r2 <- combined_feature_count %>%
     ylab = "Number of Genes per cell (log10)",
     title = paste0("R100_H0_10000"," : Genes per cell"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
 r3 <- combined_feature_count %>%
   filter(full_sample_name == 'R80_H20_10000')%>%
@@ -110,7 +129,10 @@ r3 <- combined_feature_count %>%
     ylab = "Number of Genes per cell (log10)",
     title = paste0("R80_H20_10000"," : Genes per cell"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
 r4 <- combined_feature_count %>%
   filter(full_sample_name == 'R90_H10_10000')%>%
@@ -126,7 +148,10 @@ r4 <- combined_feature_count %>%
     ylab = "Number of Genes per cell (log10)",
     title = paste0("R90_H10_10000"," : Genes per cell"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
 r5 <- combined_feature_count %>%
   filter(full_sample_name == 'R95_H5_10000')%>%
@@ -142,13 +167,15 @@ r5 <- combined_feature_count %>%
     ylab = "Number of Genes per cell (log10)",
     title = paste0("R95_H5_10000"," : Genes per cell"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
 
-ggarrange(r1, r2, r3,r4,r5,common.legend = TRUE, legend = "right",
-          nrow = 2, ncol = 3)
+ggarrange(r1, r2, r3,r4,r5,common.legend = TRUE, legend = "right", nrow = 3)
 
-t1 <- combined_feature_count %>%
+u1 <- combined_feature_count %>%
   filter(full_sample_name == 'R0_H100_10000')%>%
   mutate(log_nCount_RNA = log10(nCount_RNA))%>%
   ggbetweenstats(
@@ -162,9 +189,13 @@ t1 <- combined_feature_count %>%
     ylab = "Number of UMIs per cell (log10)",
     title = paste0("R0_H100_10000"," : UMIs per cell"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
-t2 <- combined_feature_count %>%
+
+u2 <- combined_feature_count %>%
   filter(full_sample_name == 'R100_H0_10000')%>%
   mutate(log_nCount_RNA = log10(nCount_RNA))%>%
   ggbetweenstats(
@@ -178,9 +209,13 @@ t2 <- combined_feature_count %>%
     ylab = "Number of UMIs per cell (log10)",
     title = paste0("R100_H0_10000"," : UMIs per cell"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
-t3 <- combined_feature_count %>%
+
+u3 <- combined_feature_count %>%
   filter(full_sample_name == 'R80_H20_10000')%>%
   mutate(log_nCount_RNA = log10(nCount_RNA))%>%
   ggbetweenstats(
@@ -194,9 +229,13 @@ t3 <- combined_feature_count %>%
     ylab = "Number of UMIs per cell (log10)",
     title = paste0("R80_H20_10000"," : UMIs per cell"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
-t4 <- combined_feature_count %>%
+
+u4 <- combined_feature_count %>%
   filter(full_sample_name == 'R90_H10_10000')%>%
   mutate(log_nCount_RNA = log10(nCount_RNA))%>%
   ggbetweenstats(
@@ -210,9 +249,13 @@ t4 <- combined_feature_count %>%
     ylab = "Number of UMIs per cell (log10)",
     title = paste0("R90_H10_10000"," : UMIs per cell"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
-t5 <- combined_feature_count %>%
+
+u5 <- combined_feature_count %>%
   filter(full_sample_name == 'R95_H5_10000')%>%
   mutate(log_nCount_RNA = log10(nCount_RNA))%>%
   ggbetweenstats(
@@ -226,13 +269,17 @@ t5 <- combined_feature_count %>%
     ylab = "Number of UMIs per cell (log10)",
     title = paste0("R95_H5_10000"," : UMIs per cell"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
 
-ggarrange(t1, t2, t3,t4,t5,common.legend = TRUE, legend = "right",
+
+ggarrange(u1, u2, u3,u4,u5,common.legend = TRUE, legend = "right",
           nrow = 2, ncol = 3)
 
-u1 <- combined_feature_count %>%
+x1 <- combined_feature_count %>%
   filter(full_sample_name == 'R0_H100_10000')%>%
   ggbetweenstats(
     x = tech,
@@ -245,9 +292,12 @@ u1 <- combined_feature_count %>%
     ylab = "Mitochondrial Read %",
     title = paste0("R0_H100_10000"," : Mitochondrial Read Percentage"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
-u2 <- combined_feature_count %>%
+x2 <- combined_feature_count %>%
   filter(full_sample_name == 'R100_H0_10000')%>%
   ggbetweenstats(
     x = tech,
@@ -260,9 +310,12 @@ u2 <- combined_feature_count %>%
     ylab = "Mitochondrial Read %",
     title = paste0("R100_H0_10000"," : Mitochondrial Read Percentage"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
-u3 <- combined_feature_count %>%
+x3 <- combined_feature_count %>%
   filter(full_sample_name == 'R80_H20_10000')%>%
   ggbetweenstats(
     x = tech,
@@ -275,9 +328,12 @@ u3 <- combined_feature_count %>%
     ylab = "Mitochondrial Read %",
     title = paste0("R80_H20_10000"," : Mitochondrial Read Percentage"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
-u4 <- combined_feature_count %>%
+x4 <- combined_feature_count %>%
   filter(full_sample_name == 'R90_H10_10000')%>%
   ggbetweenstats(
     x = tech,
@@ -290,9 +346,12 @@ u4 <- combined_feature_count %>%
     ylab = "Mitochondrial Read %",
     title = paste0("R90_H10_10000"," : Mitochondrial Read Percentage"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
-u5 <- combined_feature_count %>%
+x5 <- combined_feature_count %>%
   filter(full_sample_name == 'R95_H5_10000')%>%
   ggbetweenstats(
     x = tech,
@@ -305,9 +364,12 @@ u5 <- combined_feature_count %>%
     ylab = "Mitochondrial Read %",
     title = paste0("R95_H5_10000"," : Mitochondrial Read Percentage"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
-ggarrange(u1, u2, u3,u4,u5,common.legend = TRUE, legend = "right",
+ggarrange(x1, x2, x3,x4,x5,common.legend = TRUE, legend = "right",
           nrow = 2, ncol = 3)
 
 h1 <- combined_feature_count %>%
@@ -323,7 +385,10 @@ h1 <- combined_feature_count %>%
     ylab = "Ribosomal Read %",
     title = paste0("R0_H100_10000"," : Ribosomal Read Percentage"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
 h2 <- combined_feature_count %>%
   filter(full_sample_name == 'R100_H0_10000')%>%
@@ -338,7 +403,10 @@ h2 <- combined_feature_count %>%
     ylab = "Ribosomal Read %",
     title = paste0("R100_H0_10000"," : Ribosomal Read Percentage"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
 h3 <- combined_feature_count %>%
   filter(full_sample_name == 'R80_H20_10000')%>%
@@ -353,7 +421,10 @@ h3 <- combined_feature_count %>%
     ylab = "Ribosomal Read %",
     title = paste0("R80_H20_10000"," : Ribosomal Read Percentage"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
 h4 <- combined_feature_count %>%
   filter(full_sample_name == 'R90_H10_10000')%>%
@@ -368,7 +439,10 @@ h4 <- combined_feature_count %>%
     ylab = "Ribosomal Read %",
     title = paste0("R90_H10_10000"," : Ribosomal Read Percentage"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
 h5 <- combined_feature_count %>%
   filter(full_sample_name == 'R95_H5_10000')%>%
@@ -383,7 +457,10 @@ h5 <- combined_feature_count %>%
     ylab = "Ribosomal Read %",
     title = paste0("R95_H5_10000"," : Ribosomal Read Percentage"),
     ggtheme = theme_classic()
-  )
+  )+
+  theme(axis.title.y.right = element_blank(), 
+        axis.text.y.right = element_blank(), 
+        axis.ticks.y.right = element_blank())
 
 ggarrange(h1, h2, h3,h4,h5,common.legend = TRUE, legend = "right",
           nrow = 2, ncol = 3)
