@@ -52,7 +52,7 @@ if(!file.exists(file.path("00_data", "10X",  "seurat_processing", "marker_df.RDS
         "YIPF3",
         "SMAD1",
         "LEO1",
-        "H2AFY2", #"MACROH2A2",
+        "H2AFY2",# "MACROH2A2",
         "CCDC43",
         "NKD1",
         "DNAJA2",
@@ -141,7 +141,7 @@ if(!file.exists(file.path("00_data", "10X",  "seurat_processing", "merged_dim_re
   
   
   
-  saveRDS(metadata_post_qc_df, file.path("00_data", "10X",  "seurat_processing", "metadata_post_qc.RDS"))
+  saveRDS(metadata_post_qc_df, file.path("00_data", "10X",  "seurat_processing", "metadata_objects","metadata_post_qc.RDS"))
 }else{
   metadata_post_qc_df <- readRDS(file.path("00_data", "10X",  "seurat_processing", "metadata_post_qc.RDS"))
 }
