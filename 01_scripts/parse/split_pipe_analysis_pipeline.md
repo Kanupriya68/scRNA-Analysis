@@ -15,7 +15,7 @@ sudo cp ../parse_run_1/S941R/processed/A1*_R* ./test_run_1/s1_raw
 cat s1_raw/A1_S1_L001_R1_001.fastq.gz s1_raw/A1_S1_L002_R1_001.fastq.gz > s1_cat/S1_R1_cat.fastq.gz
 cat s1_raw/A1_S1_L001_R2_001.fastq.gz s1_raw/A1_S1_L002_R2_001.fastq.gz > s1_cat/S1_R2_cat.fastq.gz
 
-nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode all --chemistry v2 --genome_dir /efs/share/referenceData/parse/processed/hg38/ --fq1 /efs/multiomics/parse_pipeline/test_run_1/s1_cat/S1_R1_cat.fastq.gz --fq2 /efs/multiomics/parse_pipeline/test_run_1/s1_cat/S1_R2_cat.fastq.gz --output_dir /efs/multiomics/parse_pipeline/test_run_1/output_s1/ | tee s1_test.log &
+nohup /efs/share/parse/1.1.2/ParseBiosciences-Pipeline.1.1.2/split-pipe --mode all --chemistry v2 --genome_dir /efs/share/referenceData/parse/processed/hg38/ --fq1 /efs/multiomics/parse_pipeline/test_run_1/s1_cat/S1_R1_cat.fastq.gz --fq2 /efs/multiomics/parse_pipeline/test_run_1/s1_cat/S1_R2_cat.fastq.gz --output_dir /efs/multiomics/parse_pipeline/test_run_1/output_s1/ --sample 1b A1-A5 --sample 2b A6-A10 --sample 3b A11-B3 --sample 3c B4-B8 --sample 3d B9-B12 --sample 4b C1-C4 --sample 4c C5-C8 --sample 4d C9-C12 --sample 5b D1-D4 --sample 5c D5-D8 --sample 5d D9-D12 >> s1_test_split_samples.log &
 
 ```
 ```
