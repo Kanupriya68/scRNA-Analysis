@@ -83,3 +83,14 @@ pheatmap(
   fontsize_col = 10,
   border_color = NA
 )
+
+
+#### Requested new logFC thresholds ####
+Idents(integrated_object_all_techs) <- "RNA_snn_res.0.05"
+
+cluster_markers <- FindAllMarkers(integrated_object_all_techs,
+                                  logfc.threshold = -Inf,
+                                  min.pct = 0,
+                                  return.thresh = Inf)
+
+write.csv(cluster_markers, file.path("00_data", "merged", "integrated_markers_0.05.csv"))
